@@ -1,7 +1,24 @@
+import { Routes, Route } from 'react-router'
+import Navbar from './components/Navbar'
+import Footer from './components/Footer'
+import Home from './pages/Home'
+import About from './pages/About'
+import Dashboard from './pages/Dashboard'
+import Login from './pages/Login'
+
 export default function App() {
   return (
-    <h1 className="p-8 text-3xl font-bold text-blue-600">
-      NoticeSaral
-    </h1>
+    <div className="flex min-h-screen flex-col">
+      <Navbar />
+      <main className="flex-1">
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/dashboard" element={<Dashboard />} />
+          <Route path="/login" element={<Login />} />
+        </Routes>
+      </main>
+      <Footer />
+    </div>
   )
 }
